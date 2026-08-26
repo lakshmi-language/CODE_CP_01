@@ -1,0 +1,20 @@
+{% extends "store/base.html" %}
+{% block title %}Order Confirmed - ShopEasy{% endblock %}
+
+{% block content %}
+    <div class="order-success">
+        <h1>✅ Thank you, {{ order.full_name }}!</h1>
+        <p>Your order <strong>#{{ order.id }}</strong> has been placed successfully.</p>
+
+        <h2>Order Details</h2>
+        <ul>
+            {% for item in order.items.all %}
+                <li>{{ item.quantity }} x {{ item.product.name }} — ${{ item.subtotal }}</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Total: ${{ order.total_cost }}</strong></p>
+        <p>Shipping to: {{ order.address }}, {{ order.city }}, {{ order.postal_code }}</p>
+
+        <a href="{% url 'product_list' %}" class="btn">Continue Shopping</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+{% block title %}Products - ShopEasy{% endblock %}
+
+{% block content %}
+    <h1>Our Products</h1>
+
+    {% if products %}
+        <div class="product-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    <a href="{% url 'product_detail' product.pk %}">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-thumb">
+                        {% else %}
+                            <div class="product-thumb placeholder">No Image</div>
+                        {% endif %}
+                        <h3>{{ product.name }}</h3>
+                    </a>
+                    <p class="price">${{ product.price }}</p>
+                    {% if product.in_stock %}
+                        <span class="badge in-stock">In stock</span>
+                    {% else %}
+                        <span class="badge out-of-stock">Out of stock</span>
+                    {% endif %}
+                    <form action="{% url 'cart_add' product.pk %}" method="post" class="inline-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="quantity" value="1">
+                        <button type="submit" class="btn" {% if not product.in_stock %}disabled{% endif %}>
+                            Add to Cart
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No products found.</p>
+    {% endif %}
+{% endblock %}

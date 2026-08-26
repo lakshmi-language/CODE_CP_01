@@ -1,0 +1,22 @@
+{% extends "store/base.html" %}
+{% block title %}My Orders - ShopEasy{% endblock %}
+
+{% block content %}
+    <h1>My Orders</h1>
+
+    {% if orders %}
+        {% for order in orders %}
+            <div class="order-card">
+                <p><strong>Order #{{ order.id }}</strong> — {{ order.created_at|date:"M d, Y" }} — {{ order.get_status_display }}</p>
+                <ul>
+                    {% for item in order.items.all %}
+                        <li>{{ item.quantity }} x {{ item.product.name }} — ${{ item.subtotal }}</li>
+                    {% endfor %}
+                </ul>
+                <p>Total: ${{ order.total_cost }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>You haven't placed any orders yet.</p>
+    {% endif %}
+{% endblock %}

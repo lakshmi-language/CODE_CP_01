@@ -1,0 +1,50 @@
+{% extends "store/base.html" %}
+{% block title %}Your Cart - ShopEasy{% endblock %}
+
+{% block content %}
+    <h1>Your Shopping Cart</h1>
+
+    {% if cart|length > 0 %}
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart %}
+                    <tr>
+                        <td>{{ item.product.name }}</td>
+                        <td>${{ item.product.price }}</td>
+                        <td>
+                            <form action="{% url 'cart_update' item.product.pk %}" method="post" class="inline-form">
+                                {% csrf_token %}
+                                <input type="number" name="quantity" value="{{ item.quantity }}"
+                                       min="1" max="{{ item.product.stock }}" class="qty-input">
+                                <button type="submit" class="btn-small">Update</button>
+                            </form>
+                        </td>
+                        <td>${{ item.subtotal }}</td>
+                        <td>
+                            <form action="{% url 'cart_remove' item.product.pk %}" method="post" class="inline-form">
+                                {% csrf_token %}
+                                <button type="submit" class="btn-small danger">Remove</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="cart-summary">
+            <p><strong>Total: ${{ cart.get_total_price }}</strong></p>
+            <a href="{% url 'checkout' %}" class="btn">Proceed to Checkout</a>
+        </div>
+    {% else %}
+        <p>Your cart is empty. <a href="{% url 'product_list' %}">Continue shopping</a>.</p>
+    {% endif %}
+{% endblock %}

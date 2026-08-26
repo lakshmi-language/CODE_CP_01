@@ -1,0 +1,24 @@
+{% extends "store/base.html" %}
+{% block title %}Checkout - ShopEasy{% endblock %}
+
+{% block content %}
+    <h1>Checkout</h1>
+
+    <div class="checkout-layout">
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn">Place Order</button>
+        </form>
+
+        <div class="order-review">
+            <h2>Order Summary</h2>
+            <ul>
+                {% for item in cart %}
+                    <li>{{ item.quantity }} x {{ item.product.name }} — ${{ item.subtotal }}</li>
+                {% endfor %}
+            </ul>
+            <p><strong>Total: ${{ cart.get_total_price }}</strong></p>
+        </div>
+    </div>
+{% endblock %}
