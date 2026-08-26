@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirana Cart — Simple Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">🛍️</span>
+      <span class="brand-text">Kirana<span class="brand-accent">Cart</span></span>
+    </div>
+
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search products…" />
+    </div>
+
+    <button class="cart-btn" id="cartToggleBtn">
+      Cart
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+
+  <nav class="category-nav" id="categoryNav">
+    <button class="cat-chip active" data-category="">All</button>
+    <button class="cat-chip" data-category="electronics">Electronics</button>
+    <button class="cat-chip" data-category="fashion">Fashion</button>
+    <button class="cat-chip" data-category="home">Home &amp; Kitchen</button>
+    <button class="cat-chip" data-category="books">Books</button>
+    <button class="cat-chip" data-category="sports">Sports</button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Everyday things,<br>honestly priced.</h1>
+    <p>No middlemen theatrics — just a clean shelf of good stock.</p>
+  </section>
+
+  <section class="product-grid" id="productGrid">
+    <p class="loading-msg">Loading products…</p>
+  </section>
+</main>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Your Cart</h2>
+    <button class="icon-btn" id="closeCartBtn">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p class="empty-msg">Cart is empty. Add something nice.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</aside>
+
+<!-- Checkout Modal -->
+<div class="modal-overlay" id="checkoutOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Delivery details</h2>
+      <button class="icon-btn" id="closeCheckoutBtn">✕</button>
+    </div>
+    <form id="checkoutForm">
+      <label>Full name
+        <input type="text" name="customer_name" required>
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Phone
+        <input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" required>
+      </label>
+      <label>Delivery address
+        <textarea name="address" rows="3" required></textarea>
+      </label>
+      <div class="modal-total-row">
+        <span>Order total</span>
+        <span id="modalTotal">₹0</span>
+      </div>
+      <p class="form-error" id="checkoutError"></p>
+      <button type="submit" class="place-order-btn" id="placeOrderBtn">Place order</button>
+    </form>
+  </div>
+</div>
+
+<!-- Order Confirmation Modal -->
+<div class="modal-overlay" id="confirmOverlay">
+  <div class="modal confirm-modal">
+    <div class="confirm-icon">✓</div>
+    <h2>Order placed!</h2>
+    <p id="confirmText">Your order has been received.</p>
+    <button class="place-order-btn" id="confirmCloseBtn">Continue shopping</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
